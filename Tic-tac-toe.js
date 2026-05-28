@@ -6,13 +6,14 @@ let isGameOver=false;
 const WinPatterns=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 boxes.forEach(box => {
     box.addEventListener("click", () => {
-        if(isGameOver || box.innerText !== "") return ;
+        if(isGameOver || box.innerText !== ""||!turnX) return ;
         if(turnX){
             box.innerText='X';
             box.style.color="#ff3333";
             turnX=false;
         box.disabled=true;
         checkWinner();
+        saveBoardState();
         if (!isGameOver) {
                 computerTurn();
             }
@@ -44,6 +45,7 @@ const checkWinner=()=>{
                     localStorage.setItem("compscore", newScore);
                 }
                 Resetbutton();
+                
                 return;
             }
         }
@@ -86,7 +88,8 @@ const computerTurn=()=>{
         randomBox.disabled = true; // Disable the computer's chosen button
         turnX = true;
         checkWinner();
-    }, 500);
+        saveBoardState();
+    },100);
 }
 const Resetbutton=()=>{
     if(isGameOver===true){
@@ -129,7 +132,6 @@ Resetbtn.addEventListener("click", () => {
     // 2. Reset the game state flags
     turnX = true;
     isGameOver = false;
-    localStorage.clear(); 
     document.getElementById("user-score").innerText = "0";
     document.getElementById("comp-score").innerText = "0";
     document.getElementById("draw-score").innerText = "0";
@@ -142,21 +144,6 @@ Resetbtn.addEventListener("click", () => {
             display: none !important;
         }
     `;
-    const clearScoresBtn = document.getElementById("clear-scores");
-
-if (clearScoresBtn) {
-    clearScoresBtn.addEventListener("click", () => {
-        // Wipes all scoring matrices from the browser storage completely
-        localStorage.removeItem("userscore");
-        localStorage.removeItem("compscore");
-        localStorage.removeItem("drawscore");
-
-        // Force the layout panels to update instantly back to 0
-        document.getElementById("user-score").innerText = "0";
-        document.getElementById("comp-score").innerText = "0";
-        document.getElementById("draw-score").innerText = "0";
-    });
-}
 });
 
 const globalAnimations = document.createElement("style");
@@ -199,3 +186,28 @@ const saveBoardState = () => {
     localStorage.setItem("ticTacToeTurnX", turnX);
     localStorage.setItem("ticTacToeGameOver", isGameOver);
 };
+const PlayagainBtn = document.getElementById("play-again");
+const Startnewround=()=>{
+    boxes.forEach(box=>{
+        box.innerText="";
+        box.disabled=false;
+        box.style.color = ""; 
+        box.style.animation = "";
+        box.style.backgroundColor = ""; 
+    });
+    turnX=true;
+    isGameOver=false;
+    //Update localStorage board state data to an empty array
+    localStorage.removeItem("ticTacToeBoard");
+    localStorage.removeItem("ticTacToeTurnX");
+    localStorage.removeItem("ticTacToeGameOver");
+     overrideStyle.textContent = `
+        #reset-game {
+            display: none !important;
+        }
+    `;
+
+};
+if(PlayagainBtn){
+    PlayagainBtn.addEventListener("click",Startnewround);
+}

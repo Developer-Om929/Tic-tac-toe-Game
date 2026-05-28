@@ -53,24 +53,30 @@ body{
 #reset-game{
     display: none;
 }
-#clear-scores{
-            display: flex;
-            height:45px;
-            width: 140px;
-            color: #ffffff;
-            background-color:#0d0f4d;
-            align-items: center;
-            justify-content: center;
-            margin-top: 18px;
-            border: none;
-            border-radius: 25px;
-            animation: buttonPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            transition: background-color 0.2s, transform 0.1s;
+#play-again{
+    display: flex;
+    height:45px;
+    width: 140px;
+    color: #ffffff;
+    background-color:#0d0f4d;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    border: none;
+    border-radius: 25px;
+    animation: buttonPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: background-color 0.2s, transform 0.1s;
 }
-#clear-scores:hover {
+#play-again:hover {
     background-color: #161966;
     box-shadow: 0 0 10px #ffffff;
 }
-#clear-scores:active {
+#play-again:active {
     transform: scale(0.95);
+}
+.button-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:20px;
 }
