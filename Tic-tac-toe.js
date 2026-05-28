@@ -27,7 +27,6 @@ const checkWinner=()=>{
         let pos3Val=boxes[pattern[2]].innerText;
         if(pos1Val!="" && pos2Val!="" && pos3Val!=""){
             if(pos1Val===pos2Val && pos2Val===pos3Val){
-                console.log("Winner!");
                 isGameOver = true;
                 disableBoxes();
                 pattern.forEach(index => {
