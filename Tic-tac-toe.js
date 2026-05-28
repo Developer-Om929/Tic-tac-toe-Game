@@ -29,19 +29,22 @@ const checkWinner=()=>{
             if(pos1Val===pos2Val && pos2Val===pos3Val){
                 isGameOver = true;
                 disableBoxes();
-                pattern.forEach(index => {
-                    boxes[index].style.animation = "winPulse 1.5s infinite ease-in-out";
-                });
                 if(pos1Val === 'X'){
                     let Userscore = document.getElementById("user-score");
                     let newScore = Number(Userscore.innerText) + 1;
                     Userscore.innerText = newScore;
                     localStorage.setItem("userscore", newScore);
+                    pattern.forEach(index => {
+                    boxes[index].style.animation = "winPulsered 1.5s infinite ease-in-out";
+                });
                 } else if(pos1Val === 'O'){
                     let Compscore = document.getElementById("comp-score");
                     let newScore = Number(Compscore.innerText) + 1;
                     Compscore.innerText = newScore;
                     localStorage.setItem("compscore", newScore);
+                    pattern.forEach(index => {
+                    boxes[index].style.animation = "winPulseblue 1.5s infinite ease-in-out";
+                });  
                 }
                 Resetbutton();
                 
@@ -155,9 +158,14 @@ globalAnimations.textContent = `
     }
     
     /* Neon pulsing glow for winning grid slots */
-    @keyframes winPulse {
+    @keyframes winPulsered {
         0% { box-shadow: 0 0 5px #ffffff, inset 0 0 5px #ffffff; }
-        50% { box-shadow: 0 0 20px #00ffcc, inset 0 0 15px #00ffcc; background-color: #1a2280; }
+        50% { box-shadow: 0 0 20px #ff0000b4, inset 0 0 15px #ff0000; background-color: #1a2280 !important; }
+        100% { box-shadow: 0 0 5px #ffffff, inset 0 0 5px #ffffff; }
+    }
+    @keyframes winPulseblue {
+        0% { box-shadow: 0 0 5px #ffffff, inset 0 0 5px #ffffff; }
+        50% { box-shadow: 0 0 20px #00ffcc, inset 0 0 15px #00ffcc; background-color: #1a2280 !important; }
         100% { box-shadow: 0 0 5px #ffffff, inset 0 0 5px #ffffff; }
     }
 
